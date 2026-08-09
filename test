@@ -1,0 +1,34 @@
+// 1. لینک‌های سابسکریپشن اکانت‌های خود را در لیست زیر وارد کنید:
+const subLinks = [
+  "https://nxww4mpfhgmq-d5wxfyb8pwfnqq8.abedini8710.workers.dev/rGRqpz7wMQPPkeZqEVD25H3/sub/fragment?app=sing-box",  // لینک سابسکریپشن اکانت اول
+  "https://vanzp---rjr1iekz0jix8d1pnu6sch4d.amircjh2.workers.dev/8K6JvQyFFnnmdxN2kpUlt/sub/fragment?app=sing-box",  // لینک سابسکریپشن اکانت دوم
+  "https://92n2buo1akjuf9gucj2zfet5dix.abedinics.workers.dev/Pli0foy5NEnmiaSm0wOOU/sub/fragment?app=sing-box"   // لینک سابسکریپشن اکانت سوم
+]; 
+export default {
+  async fetch(request, env, ctx) {
+    try {
+      const responses = await Promise.all(
+        subLinks.map(url => 
+          fetch(url)
+            .then(res => res.text())
+            .catch(() => "")
+        )
+      );
+
+      // ترکیب محتوای تمام لینک‌ها با هم
+      let mergedConfigs = responses.filter(text => text.trim().length > 0).join("\n");
+
+      // تحویل خروجی یکپارچه
+      return new Response(mergedConfigs, {
+        status: 200,
+        headers: {
+          "Content-Type": "text/plain; charset=utf-8",
+          "Access-Control-Allow-Origin": "*",
+          "Cache-Control": "no-cache"
+        }
+      });
+    } catch (err) {
+      return new Response("خطا در ادغام لینک‌ها: " + err.toString(), { status: 500 });
+    }
+  }
+};
