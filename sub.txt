@@ -1,0 +1,1581 @@
+{
+    "log": {
+        "disabled": false,
+        "level": "warn",
+        "timestamp": true
+    },
+    "dns": {
+        "servers": [
+            {
+                "type": "https",
+                "server": "8.8.8.8",
+                "detour": "✅ Selector",
+                "tag": "dns-remote"
+            },
+            {
+                "type": "udp",
+                "server": "8.8.8.8",
+                "tag": "dns-direct"
+            }
+        ],
+        "rules": [
+            {
+                "clash_mode": "Direct",
+                "server": "dns-direct"
+            },
+            {
+                "clash_mode": "Global",
+                "server": "dns-remote"
+            },
+            {
+                "rule_set": [
+                    "geosite-malware",
+                    "geosite-phishing",
+                    "geosite-cryptominers",
+                    "geosite-category-ads-all",
+                    "geosite-nsfw"
+                ],
+                "action": "reject"
+            },
+            {
+                "type": "logical",
+                "mode": "and",
+                "rules": [
+                    {
+                        "rule_set": [
+                            "geosite-ir"
+                        ]
+                    },
+                    {
+                        "rule_set": "geoip-ir"
+                    }
+                ],
+                "action": "route",
+                "server": "dns-direct"
+            },
+            {
+                "type": "logical",
+                "mode": "and",
+                "rules": [
+                    {
+                        "rule_set": [
+                            "geosite-cn"
+                        ]
+                    },
+                    {
+                        "rule_set": "geoip-cn"
+                    }
+                ],
+                "action": "route",
+                "server": "dns-direct"
+            },
+            {
+                "type": "logical",
+                "mode": "and",
+                "rules": [
+                    {
+                        "rule_set": [
+                            "geosite-category-ru"
+                        ]
+                    },
+                    {
+                        "rule_set": "geoip-ru"
+                    }
+                ],
+                "action": "route",
+                "server": "dns-direct"
+            }
+        ],
+        "strategy": "ipv4_only",
+        "independent_cache": true
+    },
+    "inbounds": [
+        {
+            "type": "tun",
+            "tag": "tun-in",
+            "address": [
+                "172.19.0.1/28"
+            ],
+            "mtu": 9000,
+            "auto_route": true,
+            "strict_route": true,
+            "stack": "mixed"
+        },
+        {
+            "type": "mixed",
+            "tag": "mixed-in",
+            "listen": "127.0.0.1",
+            "listen_port": 2080
+        }
+    ],
+    "outbounds": [
+        {
+            "tag": "💦 1. VLESS F - Domain : 443",
+            "type": "vless",
+            "server": "92n2buo1akjuf9gucj2zfet5dix.abedinics.workers.dev",
+            "server_port": 443,
+            "tcp_fast_open": true,
+            "uuid": "7036f4b0-8550-420a-84dd-32a6457f4327",
+            "packet_encoding": "",
+            "network": "tcp",
+            "tls": {
+                "enabled": true,
+                "server_name": "92N2bUo1akJUF9gUcj2zfET5DIx.ABEdinics.WORkeRs.dEV",
+                "record_fragment": true,
+                "insecure": false,
+                "alpn": [
+                    "http/1.1"
+                ],
+                "utls": {
+                    "enabled": true,
+                    "fingerprint": "chrome"
+                }
+            },
+            "transport": {
+                "type": "ws",
+                "path": "/vl/cmwOgyUMOw8XV50htVVPwD",
+                "max_early_data": 2560,
+                "early_data_header_name": "Sec-WebSocket-Protocol",
+                "headers": {
+                    "Host": "92n2buo1akjuf9gucj2zfet5dix.abedinics.workers.dev"
+                }
+            },
+            "domain_resolver": "dns-direct"
+        },
+        {
+            "tag": "💦 2. VLESS F - IPv4 : 443",
+            "type": "vless",
+            "server": "104.21.91.25",
+            "server_port": 443,
+            "tcp_fast_open": true,
+            "uuid": "7036f4b0-8550-420a-84dd-32a6457f4327",
+            "packet_encoding": "",
+            "network": "tcp",
+            "tls": {
+                "enabled": true,
+                "server_name": "92n2buO1AkJUf9gUCj2zfeT5dIX.AbEdInICs.wORkErS.DeV",
+                "record_fragment": true,
+                "insecure": false,
+                "alpn": [
+                    "http/1.1"
+                ],
+                "utls": {
+                    "enabled": true,
+                    "fingerprint": "chrome"
+                }
+            },
+            "transport": {
+                "type": "ws",
+                "path": "/vl/ABxt5OhYAnU4xVwAdZhjw7H4x",
+                "max_early_data": 2560,
+                "early_data_header_name": "Sec-WebSocket-Protocol",
+                "headers": {
+                    "Host": "92n2buo1akjuf9gucj2zfet5dix.abedinics.workers.dev"
+                }
+            }
+        },
+        {
+            "tag": "💦 3. VLESS F - IPv4 : 443",
+            "type": "vless",
+            "server": "172.67.208.218",
+            "server_port": 443,
+            "tcp_fast_open": true,
+            "uuid": "7036f4b0-8550-420a-84dd-32a6457f4327",
+            "packet_encoding": "",
+            "network": "tcp",
+            "tls": {
+                "enabled": true,
+                "server_name": "92n2buO1aKjUf9Gucj2zFeT5dIx.ABEdINIcs.WOrkERs.DEv",
+                "record_fragment": true,
+                "insecure": false,
+                "alpn": [
+                    "http/1.1"
+                ],
+                "utls": {
+                    "enabled": true,
+                    "fingerprint": "chrome"
+                }
+            },
+            "transport": {
+                "type": "ws",
+                "path": "/vl/NuCVjrog1XqXftl9p",
+                "max_early_data": 2560,
+                "early_data_header_name": "Sec-WebSocket-Protocol",
+                "headers": {
+                    "Host": "92n2buo1akjuf9gucj2zfet5dix.abedinics.workers.dev"
+                }
+            }
+        },
+        {
+            "tag": "💦 4. VLESS F - Clean IP : 443",
+            "type": "vless",
+            "server": "www.speedtest.net",
+            "server_port": 443,
+            "tcp_fast_open": true,
+            "uuid": "7036f4b0-8550-420a-84dd-32a6457f4327",
+            "packet_encoding": "",
+            "network": "tcp",
+            "tls": {
+                "enabled": true,
+                "server_name": "92N2buo1AkjuF9gUcJ2ZfEt5DIx.AbEDInics.woRkeRs.dev",
+                "record_fragment": true,
+                "insecure": false,
+                "alpn": [
+                    "http/1.1"
+                ],
+                "utls": {
+                    "enabled": true,
+                    "fingerprint": "chrome"
+                }
+            },
+            "transport": {
+                "type": "ws",
+                "path": "/vl/J9OWx1BXAUJ4elzy7GUqG",
+                "max_early_data": 2560,
+                "early_data_header_name": "Sec-WebSocket-Protocol",
+                "headers": {
+                    "Host": "92n2buo1akjuf9gucj2zfet5dix.abedinics.workers.dev"
+                }
+            },
+            "domain_resolver": "dns-direct"
+        },
+        {
+            "tag": "💦 1. Trojan F - Domain : 443",
+            "type": "trojan",
+            "server": "92n2buo1akjuf9gucj2zfet5dix.abedinics.workers.dev",
+            "server_port": 443,
+            "tcp_fast_open": true,
+            "password": "UpC7W7VNC6z@XukLXn.T",
+            "network": "tcp",
+            "tls": {
+                "enabled": true,
+                "server_name": "92n2bUo1aKjUF9GUcJ2zfeT5dIx.abEdiniCs.WoRKErs.dEv",
+                "record_fragment": true,
+                "insecure": false,
+                "alpn": [
+                    "http/1.1"
+                ],
+                "utls": {
+                    "enabled": true,
+                    "fingerprint": "chrome"
+                }
+            },
+            "transport": {
+                "type": "ws",
+                "path": "/tr/pHo82n0yqA4Teqbqxhh3X0",
+                "max_early_data": 2560,
+                "early_data_header_name": "Sec-WebSocket-Protocol",
+                "headers": {
+                    "Host": "92n2buo1akjuf9gucj2zfet5dix.abedinics.workers.dev"
+                }
+            },
+            "domain_resolver": "dns-direct"
+        },
+        {
+            "tag": "💦 2. Trojan F - IPv4 : 443",
+            "type": "trojan",
+            "server": "104.21.91.25",
+            "server_port": 443,
+            "tcp_fast_open": true,
+            "password": "UpC7W7VNC6z@XukLXn.T",
+            "network": "tcp",
+            "tls": {
+                "enabled": true,
+                "server_name": "92n2BUO1aKJuf9GUCJ2zfEt5dIX.ABediNIcS.worKErS.DeV",
+                "record_fragment": true,
+                "insecure": false,
+                "alpn": [
+                    "http/1.1"
+                ],
+                "utls": {
+                    "enabled": true,
+                    "fingerprint": "chrome"
+                }
+            },
+            "transport": {
+                "type": "ws",
+                "path": "/tr/yRrDQEhEZiPyp4HkuX7w2RZb1roKMG",
+                "max_early_data": 2560,
+                "early_data_header_name": "Sec-WebSocket-Protocol",
+                "headers": {
+                    "Host": "92n2buo1akjuf9gucj2zfet5dix.abedinics.workers.dev"
+                }
+            }
+        },
+        {
+            "tag": "💦 3. Trojan F - IPv4 : 443",
+            "type": "trojan",
+            "server": "172.67.208.218",
+            "server_port": 443,
+            "tcp_fast_open": true,
+            "password": "UpC7W7VNC6z@XukLXn.T",
+            "network": "tcp",
+            "tls": {
+                "enabled": true,
+                "server_name": "92N2bUO1AKjUf9GUcJ2ZFeT5dix.abEDinicS.worKers.Dev",
+                "record_fragment": true,
+                "insecure": false,
+                "alpn": [
+                    "http/1.1"
+                ],
+                "utls": {
+                    "enabled": true,
+                    "fingerprint": "chrome"
+                }
+            },
+            "transport": {
+                "type": "ws",
+                "path": "/tr/kjNwxaFYpQIw5bCaGn10spDbD3CTRnL",
+                "max_early_data": 2560,
+                "early_data_header_name": "Sec-WebSocket-Protocol",
+                "headers": {
+                    "Host": "92n2buo1akjuf9gucj2zfet5dix.abedinics.workers.dev"
+                }
+            }
+        },
+        {
+            "tag": "💦 4. Trojan F - Clean IP : 443",
+            "type": "trojan",
+            "server": "www.speedtest.net",
+            "server_port": 443,
+            "tcp_fast_open": true,
+            "password": "UpC7W7VNC6z@XukLXn.T",
+            "network": "tcp",
+            "tls": {
+                "enabled": true,
+                "server_name": "92N2Buo1akJuF9GUcj2zfET5DiX.ABeDInIcs.workErS.deV",
+                "record_fragment": true,
+                "insecure": false,
+                "alpn": [
+                    "http/1.1"
+                ],
+                "utls": {
+                    "enabled": true,
+                    "fingerprint": "chrome"
+                }
+            },
+            "transport": {
+                "type": "ws",
+                "path": "/tr/AMp5RW6xq1qwiFKLrwzU",
+                "max_early_data": 2560,
+                "early_data_header_name": "Sec-WebSocket-Protocol",
+                "headers": {
+                    "Host": "92n2buo1akjuf9gucj2zfet5dix.abedinics.workers.dev"
+                }
+            },
+            "domain_resolver": "dns-direct"
+        },
+        {
+            "type": "selector",
+            "tag": "✅ Selector",
+            "outbounds": [
+                "💦 Best Ping 🚀",
+                "💦 1. VLESS F - Domain : 443",
+                "💦 2. VLESS F - IPv4 : 443",
+                "💦 3. VLESS F - IPv4 : 443",
+                "💦 4. VLESS F - Clean IP : 443",
+                "💦 1. Trojan F - Domain : 443",
+                "💦 2. Trojan F - IPv4 : 443",
+                "💦 3. Trojan F - IPv4 : 443",
+                "💦 4. Trojan F - Clean IP : 443"
+            ],
+            "interrupt_exist_connections": false
+        },
+        {
+            "type": "direct",
+            "tag": "direct",
+            "domain_resolver": "dns-direct"
+        },
+        {
+            "type": "urltest",
+            "tag": "💦 Best Ping 🚀",
+            "outbounds": [
+                "💦 1. VLESS F - Domain : 443",
+                "💦 2. VLESS F - IPv4 : 443",
+                "💦 3. VLESS F - IPv4 : 443",
+                "💦 4. VLESS F - Clean IP : 443",
+                "💦 1. Trojan F - Domain : 443",
+                "💦 2. Trojan F - IPv4 : 443",
+                "💦 3. Trojan F - IPv4 : 443",
+                "💦 4. Trojan F - Clean IP : 443"
+            ],
+            "url": "https://www.gstatic.com/generate_204",
+            "interrupt_exist_connections": false,
+            "interval": "30s"
+        }
+    ],
+    "route": {
+        "rules": [
+            {
+                "ip_cidr": "172.19.0.2",
+                "action": "hijack-dns"
+            },
+            {
+                "clash_mode": "Direct",
+                "outbound": "direct"
+            },
+            {
+                "clash_mode": "Global",
+                "outbound": "✅ Selector"
+            },
+            {
+                "action": "sniff"
+            },
+            {
+                "protocol": "dns",
+                "action": "hijack-dns"
+            },
+            {
+                "ip_is_private": true,
+                "outbound": "direct"
+            },
+            {
+                "network": "udp",
+                "action": "reject"
+            },
+            {
+                "rule_set": [
+                    "geosite-malware",
+                    "geosite-phishing",
+                    "geosite-cryptominers",
+                    "geosite-category-ads-all",
+                    "geosite-nsfw"
+                ],
+                "action": "reject"
+            },
+            {
+                "rule_set": [
+                    "geoip-malware",
+                    "geoip-phishing"
+                ],
+                "action": "reject"
+            },
+            {
+                "rule_set": [
+                    "geosite-ir",
+                    "geosite-cn",
+                    "geosite-category-ru"
+                ],
+                "action": "route",
+                "outbound": "direct"
+            },
+            {
+                "rule_set": [
+                    "geoip-ir",
+                    "geoip-cn",
+                    "geoip-ru"
+                ],
+                "action": "route",
+                "outbound": "direct"
+            }
+        ],
+        "rule_set": [
+            {
+                "type": "remote",
+                "tag": "geosite-malware",
+                "format": "binary",
+                "url": "https://raw.githubusercontent.com/Chocolate4U/Iran-sing-box-rules/rule-set/geosite-malware.srs",
+                "download_detour": "direct"
+            },
+            {
+                "type": "remote",
+                "tag": "geoip-malware",
+                "format": "binary",
+                "url": "https://raw.githubusercontent.com/Chocolate4U/Iran-sing-box-rules/rule-set/geoip-malware.srs",
+                "download_detour": "direct"
+            },
+            {
+                "type": "remote",
+                "tag": "geosite-phishing",
+                "format": "binary",
+                "url": "https://raw.githubusercontent.com/Chocolate4U/Iran-sing-box-rules/rule-set/geosite-phishing.srs",
+                "download_detour": "direct"
+            },
+            {
+                "type": "remote",
+                "tag": "geoip-phishing",
+                "format": "binary",
+                "url": "https://raw.githubusercontent.com/Chocolate4U/Iran-sing-box-rules/rule-set/geoip-phishing.srs",
+                "download_detour": "direct"
+            },
+            {
+                "type": "remote",
+                "tag": "geosite-cryptominers",
+                "format": "binary",
+                "url": "https://raw.githubusercontent.com/Chocolate4U/Iran-sing-box-rules/rule-set/geosite-cryptominers.srs",
+                "download_detour": "direct"
+            },
+            {
+                "type": "remote",
+                "tag": "geosite-category-ads-all",
+                "format": "binary",
+                "url": "https://raw.githubusercontent.com/Chocolate4U/Iran-sing-box-rules/rule-set/geosite-category-ads-all.srs",
+                "download_detour": "direct"
+            },
+            {
+                "type": "remote",
+                "tag": "geosite-nsfw",
+                "format": "binary",
+                "url": "https://raw.githubusercontent.com/Chocolate4U/Iran-sing-box-rules/rule-set/geosite-nsfw.srs",
+                "download_detour": "direct"
+            },
+            {
+                "type": "remote",
+                "tag": "geosite-ir",
+                "format": "binary",
+                "url": "https://raw.githubusercontent.com/Chocolate4U/Iran-sing-box-rules/rule-set/geosite-ir.srs",
+                "download_detour": "direct"
+            },
+            {
+                "type": "remote",
+                "tag": "geoip-ir",
+                "format": "binary",
+                "url": "https://raw.githubusercontent.com/Chocolate4U/Iran-sing-box-rules/rule-set/geoip-ir.srs",
+                "download_detour": "direct"
+            },
+            {
+                "type": "remote",
+                "tag": "geosite-cn",
+                "format": "binary",
+                "url": "https://raw.githubusercontent.com/Chocolate4U/Iran-sing-box-rules/rule-set/geosite-cn.srs",
+                "download_detour": "direct"
+            },
+            {
+                "type": "remote",
+                "tag": "geoip-cn",
+                "format": "binary",
+                "url": "https://raw.githubusercontent.com/Chocolate4U/Iran-sing-box-rules/rule-set/geoip-cn.srs",
+                "download_detour": "direct"
+            },
+            {
+                "type": "remote",
+                "tag": "geosite-category-ru",
+                "format": "binary",
+                "url": "https://raw.githubusercontent.com/Chocolate4U/Iran-sing-box-rules/rule-set/geosite-category-ru.srs",
+                "download_detour": "direct"
+            },
+            {
+                "type": "remote",
+                "tag": "geoip-ru",
+                "format": "binary",
+                "url": "https://raw.githubusercontent.com/Chocolate4U/Iran-sing-box-rules/rule-set/geoip-ru.srs",
+                "download_detour": "direct"
+            }
+        ],
+        "auto_detect_interface": true,
+        "final": "✅ Selector"
+    },
+    "ntp": {
+        "enabled": true,
+        "server": "time.cloudflare.com",
+        "server_port": 123,
+        "domain_resolver": "dns-direct",
+        "interval": "30m",
+        "write_to_system": false
+    },
+    "experimental": {
+        "cache_file": {
+            "enabled": true,
+            "store_fakeip": true
+        },
+        "clash_api": {
+            "external_controller": "127.0.0.1:9090",
+            "external_ui": "ui",
+            "default_mode": "Rule",
+            "external_ui_download_url": "https://github.com/MetaCubeX/metacubexd/archive/refs/heads/gh-pages.zip",
+            "external_ui_download_detour": "direct"
+        }
+    }
+}
+{
+    "log": {
+        "disabled": false,
+        "level": "warn",
+        "timestamp": true
+    },
+    "dns": {
+        "servers": [
+            {
+                "type": "https",
+                "server": "8.8.8.8",
+                "detour": "✅ Selector",
+                "tag": "dns-remote"
+            },
+            {
+                "type": "udp",
+                "server": "8.8.8.8",
+                "tag": "dns-direct"
+            }
+        ],
+        "rules": [
+            {
+                "clash_mode": "Direct",
+                "server": "dns-direct"
+            },
+            {
+                "clash_mode": "Global",
+                "server": "dns-remote"
+            },
+            {
+                "rule_set": [
+                    "geosite-malware",
+                    "geosite-phishing",
+                    "geosite-cryptominers",
+                    "geosite-category-ads-all",
+                    "geosite-nsfw"
+                ],
+                "action": "reject"
+            },
+            {
+                "type": "logical",
+                "mode": "and",
+                "rules": [
+                    {
+                        "rule_set": [
+                            "geosite-ir"
+                        ]
+                    },
+                    {
+                        "rule_set": "geoip-ir"
+                    }
+                ],
+                "action": "route",
+                "server": "dns-direct"
+            },
+            {
+                "type": "logical",
+                "mode": "and",
+                "rules": [
+                    {
+                        "rule_set": [
+                            "geosite-cn"
+                        ]
+                    },
+                    {
+                        "rule_set": "geoip-cn"
+                    }
+                ],
+                "action": "route",
+                "server": "dns-direct"
+            },
+            {
+                "type": "logical",
+                "mode": "and",
+                "rules": [
+                    {
+                        "rule_set": [
+                            "geosite-category-ru"
+                        ]
+                    },
+                    {
+                        "rule_set": "geoip-ru"
+                    }
+                ],
+                "action": "route",
+                "server": "dns-direct"
+            }
+        ],
+        "strategy": "ipv4_only",
+        "independent_cache": true
+    },
+    "inbounds": [
+        {
+            "type": "tun",
+            "tag": "tun-in",
+            "address": [
+                "172.19.0.1/28"
+            ],
+            "mtu": 9000,
+            "auto_route": true,
+            "strict_route": true,
+            "stack": "mixed"
+        },
+        {
+            "type": "mixed",
+            "tag": "mixed-in",
+            "listen": "127.0.0.1",
+            "listen_port": 2080
+        }
+    ],
+    "outbounds": [
+        {
+            "tag": "💦 1. VLESS F - Domain : 443",
+            "type": "vless",
+            "server": "nxww4mpfhgmq-d5wxfyb8pwfnqq8.abedini8710.workers.dev",
+            "server_port": 443,
+            "tcp_fast_open": false,
+            "uuid": "784a5cfd-a8c5-463e-8673-edd0ea64c229",
+            "packet_encoding": "",
+            "network": "tcp",
+            "tls": {
+                "enabled": true,
+                "server_name": "NXWW4MPfhGMQ-D5WXfyb8PwFnqq8.aBeDiNI8710.wORkers.dEv",
+                "record_fragment": true,
+                "insecure": false,
+                "alpn": [
+                    "http/1.1"
+                ],
+                "utls": {
+                    "enabled": true,
+                    "fingerprint": "chrome"
+                }
+            },
+            "transport": {
+                "type": "ws",
+                "path": "/vl/5j5usGn11W1ISaZ2BcOX2aSOBp",
+                "max_early_data": 2560,
+                "early_data_header_name": "Sec-WebSocket-Protocol",
+                "headers": {
+                    "Host": "nxww4mpfhgmq-d5wxfyb8pwfnqq8.abedini8710.workers.dev"
+                }
+            },
+            "domain_resolver": "dns-direct"
+        },
+        {
+            "tag": "💦 2. VLESS F - IPv4 : 443",
+            "type": "vless",
+            "server": "172.67.136.248",
+            "server_port": 443,
+            "tcp_fast_open": false,
+            "uuid": "784a5cfd-a8c5-463e-8673-edd0ea64c229",
+            "packet_encoding": "",
+            "network": "tcp",
+            "tls": {
+                "enabled": true,
+                "server_name": "NXwW4mPFhgmq-D5wXFYb8pWfNQQ8.abeDInI8710.wOrKerS.DEV",
+                "record_fragment": true,
+                "insecure": false,
+                "alpn": [
+                    "http/1.1"
+                ],
+                "utls": {
+                    "enabled": true,
+                    "fingerprint": "chrome"
+                }
+            },
+            "transport": {
+                "type": "ws",
+                "path": "/vl/pvjhYHmDBpwy6kYvg",
+                "max_early_data": 2560,
+                "early_data_header_name": "Sec-WebSocket-Protocol",
+                "headers": {
+                    "Host": "nxww4mpfhgmq-d5wxfyb8pwfnqq8.abedini8710.workers.dev"
+                }
+            }
+        },
+        {
+            "tag": "💦 3. VLESS F - IPv4 : 443",
+            "type": "vless",
+            "server": "104.21.89.34",
+            "server_port": 443,
+            "tcp_fast_open": false,
+            "uuid": "784a5cfd-a8c5-463e-8673-edd0ea64c229",
+            "packet_encoding": "",
+            "network": "tcp",
+            "tls": {
+                "enabled": true,
+                "server_name": "NxwW4mpfHgMQ-D5wxFYB8pWFnqq8.AbEDinI8710.WoRKeRs.DeV",
+                "record_fragment": true,
+                "insecure": false,
+                "alpn": [
+                    "http/1.1"
+                ],
+                "utls": {
+                    "enabled": true,
+                    "fingerprint": "chrome"
+                }
+            },
+            "transport": {
+                "type": "ws",
+                "path": "/vl/rNgRYuRqmYVC3EZkK47RF5Exp",
+                "max_early_data": 2560,
+                "early_data_header_name": "Sec-WebSocket-Protocol",
+                "headers": {
+                    "Host": "nxww4mpfhgmq-d5wxfyb8pwfnqq8.abedini8710.workers.dev"
+                }
+            }
+        },
+        {
+            "tag": "💦 4. VLESS F - Clean IP : 443",
+            "type": "vless",
+            "server": "www.speedtest.net",
+            "server_port": 443,
+            "tcp_fast_open": false,
+            "uuid": "784a5cfd-a8c5-463e-8673-edd0ea64c229",
+            "packet_encoding": "",
+            "network": "tcp",
+            "tls": {
+                "enabled": true,
+                "server_name": "nxwW4mpfhGmQ-D5wXfYb8pWfnQq8.AbEDINi8710.WoRKERS.deV",
+                "record_fragment": true,
+                "insecure": false,
+                "alpn": [
+                    "http/1.1"
+                ],
+                "utls": {
+                    "enabled": true,
+                    "fingerprint": "chrome"
+                }
+            },
+            "transport": {
+                "type": "ws",
+                "path": "/vl/r8qM5r3tBHJ1uBzPD8xQ0EawVmpCSc5",
+                "max_early_data": 2560,
+                "early_data_header_name": "Sec-WebSocket-Protocol",
+                "headers": {
+                    "Host": "nxww4mpfhgmq-d5wxfyb8pwfnqq8.abedini8710.workers.dev"
+                }
+            },
+            "domain_resolver": "dns-direct"
+        },
+        {
+            "tag": "💦 1. Trojan F - Domain : 443",
+            "type": "trojan",
+            "server": "nxww4mpfhgmq-d5wxfyb8pwfnqq8.abedini8710.workers.dev",
+            "server_port": 443,
+            "tcp_fast_open": false,
+            "password": "ZHnJaJ!@,3WWjjtX@mmOXOo5m1",
+            "network": "tcp",
+            "tls": {
+                "enabled": true,
+                "server_name": "NxWw4mPfhGmQ-D5WXfyb8PWFNqq8.aBedini8710.woRKeRs.dEV",
+                "record_fragment": true,
+                "insecure": false,
+                "alpn": [
+                    "http/1.1"
+                ],
+                "utls": {
+                    "enabled": true,
+                    "fingerprint": "chrome"
+                }
+            },
+            "transport": {
+                "type": "ws",
+                "path": "/tr/eHahmbyYNEP7ZlEwWrF",
+                "max_early_data": 2560,
+                "early_data_header_name": "Sec-WebSocket-Protocol",
+                "headers": {
+                    "Host": "nxww4mpfhgmq-d5wxfyb8pwfnqq8.abedini8710.workers.dev"
+                }
+            },
+            "domain_resolver": "dns-direct"
+        },
+        {
+            "tag": "💦 2. Trojan F - IPv4 : 443",
+            "type": "trojan",
+            "server": "172.67.136.248",
+            "server_port": 443,
+            "tcp_fast_open": false,
+            "password": "ZHnJaJ!@,3WWjjtX@mmOXOo5m1",
+            "network": "tcp",
+            "tls": {
+                "enabled": true,
+                "server_name": "NXWW4mPFHGMQ-d5wxFYb8PWfnQq8.abeDIni8710.woRKerS.dEV",
+                "record_fragment": true,
+                "insecure": false,
+                "alpn": [
+                    "http/1.1"
+                ],
+                "utls": {
+                    "enabled": true,
+                    "fingerprint": "chrome"
+                }
+            },
+            "transport": {
+                "type": "ws",
+                "path": "/tr/DS2WLWU4kDbwgHnqSgMyOHGrObZ",
+                "max_early_data": 2560,
+                "early_data_header_name": "Sec-WebSocket-Protocol",
+                "headers": {
+                    "Host": "nxww4mpfhgmq-d5wxfyb8pwfnqq8.abedini8710.workers.dev"
+                }
+            }
+        },
+        {
+            "tag": "💦 3. Trojan F - IPv4 : 443",
+            "type": "trojan",
+            "server": "104.21.89.34",
+            "server_port": 443,
+            "tcp_fast_open": false,
+            "password": "ZHnJaJ!@,3WWjjtX@mmOXOo5m1",
+            "network": "tcp",
+            "tls": {
+                "enabled": true,
+                "server_name": "nxWw4MpFhgMq-d5wXFyb8PWfnQQ8.AbedINi8710.workers.DeV",
+                "record_fragment": true,
+                "insecure": false,
+                "alpn": [
+                    "http/1.1"
+                ],
+                "utls": {
+                    "enabled": true,
+                    "fingerprint": "chrome"
+                }
+            },
+            "transport": {
+                "type": "ws",
+                "path": "/tr/AXD9NzxyooQ9eKuTXlO",
+                "max_early_data": 2560,
+                "early_data_header_name": "Sec-WebSocket-Protocol",
+                "headers": {
+                    "Host": "nxww4mpfhgmq-d5wxfyb8pwfnqq8.abedini8710.workers.dev"
+                }
+            }
+        },
+        {
+            "tag": "💦 4. Trojan F - Clean IP : 443",
+            "type": "trojan",
+            "server": "www.speedtest.net",
+            "server_port": 443,
+            "tcp_fast_open": false,
+            "password": "ZHnJaJ!@,3WWjjtX@mmOXOo5m1",
+            "network": "tcp",
+            "tls": {
+                "enabled": true,
+                "server_name": "nXww4MpfhGMQ-d5wxfYb8pwFnQq8.aBEdINI8710.WoRKErS.DeV",
+                "record_fragment": true,
+                "insecure": false,
+                "alpn": [
+                    "http/1.1"
+                ],
+                "utls": {
+                    "enabled": true,
+                    "fingerprint": "chrome"
+                }
+            },
+            "transport": {
+                "type": "ws",
+                "path": "/tr/QkPvrlIc7oOW5Nwx25bBIhiSLXYG",
+                "max_early_data": 2560,
+                "early_data_header_name": "Sec-WebSocket-Protocol",
+                "headers": {
+                    "Host": "nxww4mpfhgmq-d5wxfyb8pwfnqq8.abedini8710.workers.dev"
+                }
+            },
+            "domain_resolver": "dns-direct"
+        },
+        {
+            "type": "selector",
+            "tag": "✅ Selector",
+            "outbounds": [
+                "💦 Best Ping 🚀",
+                "💦 1. VLESS F - Domain : 443",
+                "💦 2. VLESS F - IPv4 : 443",
+                "💦 3. VLESS F - IPv4 : 443",
+                "💦 4. VLESS F - Clean IP : 443",
+                "💦 1. Trojan F - Domain : 443",
+                "💦 2. Trojan F - IPv4 : 443",
+                "💦 3. Trojan F - IPv4 : 443",
+                "💦 4. Trojan F - Clean IP : 443"
+            ],
+            "interrupt_exist_connections": false
+        },
+        {
+            "type": "direct",
+            "tag": "direct",
+            "domain_resolver": "dns-direct"
+        },
+        {
+            "type": "urltest",
+            "tag": "💦 Best Ping 🚀",
+            "outbounds": [
+                "💦 1. VLESS F - Domain : 443",
+                "💦 2. VLESS F - IPv4 : 443",
+                "💦 3. VLESS F - IPv4 : 443",
+                "💦 4. VLESS F - Clean IP : 443",
+                "💦 1. Trojan F - Domain : 443",
+                "💦 2. Trojan F - IPv4 : 443",
+                "💦 3. Trojan F - IPv4 : 443",
+                "💦 4. Trojan F - Clean IP : 443"
+            ],
+            "url": "https://www.gstatic.com/generate_204",
+            "interrupt_exist_connections": false,
+            "interval": "30s"
+        }
+    ],
+    "route": {
+        "rules": [
+            {
+                "ip_cidr": "172.19.0.2",
+                "action": "hijack-dns"
+            },
+            {
+                "clash_mode": "Direct",
+                "outbound": "direct"
+            },
+            {
+                "clash_mode": "Global",
+                "outbound": "✅ Selector"
+            },
+            {
+                "action": "sniff"
+            },
+            {
+                "protocol": "dns",
+                "action": "hijack-dns"
+            },
+            {
+                "ip_is_private": true,
+                "outbound": "direct"
+            },
+            {
+                "network": "udp",
+                "action": "reject"
+            },
+            {
+                "rule_set": [
+                    "geosite-malware",
+                    "geosite-phishing",
+                    "geosite-cryptominers",
+                    "geosite-category-ads-all",
+                    "geosite-nsfw"
+                ],
+                "action": "reject"
+            },
+            {
+                "rule_set": [
+                    "geoip-malware",
+                    "geoip-phishing"
+                ],
+                "action": "reject"
+            },
+            {
+                "rule_set": [
+                    "geosite-ir",
+                    "geosite-cn",
+                    "geosite-category-ru"
+                ],
+                "action": "route",
+                "outbound": "direct"
+            },
+            {
+                "rule_set": [
+                    "geoip-ir",
+                    "geoip-cn",
+                    "geoip-ru"
+                ],
+                "action": "route",
+                "outbound": "direct"
+            }
+        ],
+        "rule_set": [
+            {
+                "type": "remote",
+                "tag": "geosite-malware",
+                "format": "binary",
+                "url": "https://raw.githubusercontent.com/Chocolate4U/Iran-sing-box-rules/rule-set/geosite-malware.srs",
+                "download_detour": "direct"
+            },
+            {
+                "type": "remote",
+                "tag": "geoip-malware",
+                "format": "binary",
+                "url": "https://raw.githubusercontent.com/Chocolate4U/Iran-sing-box-rules/rule-set/geoip-malware.srs",
+                "download_detour": "direct"
+            },
+            {
+                "type": "remote",
+                "tag": "geosite-phishing",
+                "format": "binary",
+                "url": "https://raw.githubusercontent.com/Chocolate4U/Iran-sing-box-rules/rule-set/geosite-phishing.srs",
+                "download_detour": "direct"
+            },
+            {
+                "type": "remote",
+                "tag": "geoip-phishing",
+                "format": "binary",
+                "url": "https://raw.githubusercontent.com/Chocolate4U/Iran-sing-box-rules/rule-set/geoip-phishing.srs",
+                "download_detour": "direct"
+            },
+            {
+                "type": "remote",
+                "tag": "geosite-cryptominers",
+                "format": "binary",
+                "url": "https://raw.githubusercontent.com/Chocolate4U/Iran-sing-box-rules/rule-set/geosite-cryptominers.srs",
+                "download_detour": "direct"
+            },
+            {
+                "type": "remote",
+                "tag": "geosite-category-ads-all",
+                "format": "binary",
+                "url": "https://raw.githubusercontent.com/Chocolate4U/Iran-sing-box-rules/rule-set/geosite-category-ads-all.srs",
+                "download_detour": "direct"
+            },
+            {
+                "type": "remote",
+                "tag": "geosite-nsfw",
+                "format": "binary",
+                "url": "https://raw.githubusercontent.com/Chocolate4U/Iran-sing-box-rules/rule-set/geosite-nsfw.srs",
+                "download_detour": "direct"
+            },
+            {
+                "type": "remote",
+                "tag": "geosite-ir",
+                "format": "binary",
+                "url": "https://raw.githubusercontent.com/Chocolate4U/Iran-sing-box-rules/rule-set/geosite-ir.srs",
+                "download_detour": "direct"
+            },
+            {
+                "type": "remote",
+                "tag": "geoip-ir",
+                "format": "binary",
+                "url": "https://raw.githubusercontent.com/Chocolate4U/Iran-sing-box-rules/rule-set/geoip-ir.srs",
+                "download_detour": "direct"
+            },
+            {
+                "type": "remote",
+                "tag": "geosite-cn",
+                "format": "binary",
+                "url": "https://raw.githubusercontent.com/Chocolate4U/Iran-sing-box-rules/rule-set/geosite-cn.srs",
+                "download_detour": "direct"
+            },
+            {
+                "type": "remote",
+                "tag": "geoip-cn",
+                "format": "binary",
+                "url": "https://raw.githubusercontent.com/Chocolate4U/Iran-sing-box-rules/rule-set/geoip-cn.srs",
+                "download_detour": "direct"
+            },
+            {
+                "type": "remote",
+                "tag": "geosite-category-ru",
+                "format": "binary",
+                "url": "https://raw.githubusercontent.com/Chocolate4U/Iran-sing-box-rules/rule-set/geosite-category-ru.srs",
+                "download_detour": "direct"
+            },
+            {
+                "type": "remote",
+                "tag": "geoip-ru",
+                "format": "binary",
+                "url": "https://raw.githubusercontent.com/Chocolate4U/Iran-sing-box-rules/rule-set/geoip-ru.srs",
+                "download_detour": "direct"
+            }
+        ],
+        "auto_detect_interface": true,
+        "final": "✅ Selector"
+    },
+    "ntp": {
+        "enabled": true,
+        "server": "time.cloudflare.com",
+        "server_port": 123,
+        "domain_resolver": "dns-direct",
+        "interval": "30m",
+        "write_to_system": false
+    },
+    "experimental": {
+        "cache_file": {
+            "enabled": true,
+            "store_fakeip": true
+        },
+        "clash_api": {
+            "external_controller": "127.0.0.1:9090",
+            "external_ui": "ui",
+            "default_mode": "Rule",
+            "external_ui_download_url": "https://github.com/MetaCubeX/metacubexd/archive/refs/heads/gh-pages.zip",
+            "external_ui_download_detour": "direct"
+        }
+    }
+}
+{
+    "log": {
+        "disabled": false,
+        "level": "warn",
+        "timestamp": true
+    },
+    "dns": {
+        "servers": [
+            {
+                "type": "https",
+                "server": "8.8.8.8",
+                "detour": "✅ Selector",
+                "tag": "dns-remote"
+            },
+            {
+                "type": "udp",
+                "server": "8.8.8.8",
+                "tag": "dns-direct"
+            }
+        ],
+        "rules": [
+            {
+                "clash_mode": "Direct",
+                "server": "dns-direct"
+            },
+            {
+                "clash_mode": "Global",
+                "server": "dns-remote"
+            }
+        ],
+        "strategy": "ipv4_only",
+        "independent_cache": true
+    },
+    "inbounds": [
+        {
+            "type": "tun",
+            "tag": "tun-in",
+            "address": [
+                "172.19.0.1/28"
+            ],
+            "mtu": 9000,
+            "auto_route": true,
+            "strict_route": true,
+            "stack": "mixed"
+        },
+        {
+            "type": "mixed",
+            "tag": "mixed-in",
+            "listen": "127.0.0.1",
+            "listen_port": 2080
+        }
+    ],
+    "outbounds": [
+        {
+            "tag": "💦 1. VLESS F - Domain : 443",
+            "type": "vless",
+            "server": "vanzp---rjr1iekz0jix8d1pnu6sch4d.amircjh2.workers.dev",
+            "server_port": 443,
+            "tcp_fast_open": true,
+            "uuid": "e2320f9f-879e-43fd-85bc-28baf2f14a5d",
+            "packet_encoding": "",
+            "network": "tcp",
+            "tls": {
+                "enabled": true,
+                "server_name": "vANzP---rJR1IeKZ0jIx8d1pnu6SCH4D.AMIRcjh2.wORkers.deV",
+                "record_fragment": true,
+                "insecure": false,
+                "alpn": [
+                    "http/1.1"
+                ],
+                "utls": {
+                    "enabled": true,
+                    "fingerprint": "chrome"
+                }
+            },
+            "transport": {
+                "type": "ws",
+                "path": "/vl/Csw7Ew4VJddB1ZaROJTByz",
+                "max_early_data": 2560,
+                "early_data_header_name": "Sec-WebSocket-Protocol",
+                "headers": {
+                    "Host": "vanzp---rjr1iekz0jix8d1pnu6sch4d.amircjh2.workers.dev"
+                }
+            },
+            "domain_resolver": "dns-direct"
+        },
+        {
+            "tag": "💦 2. VLESS F - IPv4 : 443",
+            "type": "vless",
+            "server": "104.21.88.143",
+            "server_port": 443,
+            "tcp_fast_open": true,
+            "uuid": "e2320f9f-879e-43fd-85bc-28baf2f14a5d",
+            "packet_encoding": "",
+            "network": "tcp",
+            "tls": {
+                "enabled": true,
+                "server_name": "VaNZP---RJr1iEKZ0JIx8D1Pnu6Sch4d.AMircJH2.wOrKErS.dev",
+                "record_fragment": true,
+                "insecure": false,
+                "alpn": [
+                    "http/1.1"
+                ],
+                "utls": {
+                    "enabled": true,
+                    "fingerprint": "chrome"
+                }
+            },
+            "transport": {
+                "type": "ws",
+                "path": "/vl/2yGKM6NfFQWQvpDEv4RyMM",
+                "max_early_data": 2560,
+                "early_data_header_name": "Sec-WebSocket-Protocol",
+                "headers": {
+                    "Host": "vanzp---rjr1iekz0jix8d1pnu6sch4d.amircjh2.workers.dev"
+                }
+            }
+        },
+        {
+            "tag": "💦 3. VLESS F - IPv4 : 443",
+            "type": "vless",
+            "server": "172.67.182.96",
+            "server_port": 443,
+            "tcp_fast_open": true,
+            "uuid": "e2320f9f-879e-43fd-85bc-28baf2f14a5d",
+            "packet_encoding": "",
+            "network": "tcp",
+            "tls": {
+                "enabled": true,
+                "server_name": "vAnZP---RjR1iekZ0jix8D1Pnu6ScH4D.amiRcjh2.woRkers.Dev",
+                "record_fragment": true,
+                "insecure": false,
+                "alpn": [
+                    "http/1.1"
+                ],
+                "utls": {
+                    "enabled": true,
+                    "fingerprint": "chrome"
+                }
+            },
+            "transport": {
+                "type": "ws",
+                "path": "/vl/q708gQLAyUSxfIBVLaXhhPnfPsvWrmN",
+                "max_early_data": 2560,
+                "early_data_header_name": "Sec-WebSocket-Protocol",
+                "headers": {
+                    "Host": "vanzp---rjr1iekz0jix8d1pnu6sch4d.amircjh2.workers.dev"
+                }
+            }
+        },
+        {
+            "tag": "💦 4. VLESS F - Clean IP : 443",
+            "type": "vless",
+            "server": "www.speedtest.net",
+            "server_port": 443,
+            "tcp_fast_open": true,
+            "uuid": "e2320f9f-879e-43fd-85bc-28baf2f14a5d",
+            "packet_encoding": "",
+            "network": "tcp",
+            "tls": {
+                "enabled": true,
+                "server_name": "VaNzP---rJr1iEkZ0JIx8D1Pnu6Sch4d.aMircJh2.WORkErS.DEv",
+                "record_fragment": true,
+                "insecure": false,
+                "alpn": [
+                    "http/1.1"
+                ],
+                "utls": {
+                    "enabled": true,
+                    "fingerprint": "chrome"
+                }
+            },
+            "transport": {
+                "type": "ws",
+                "path": "/vl/AnzUIt9z0Tcxffb2x",
+                "max_early_data": 2560,
+                "early_data_header_name": "Sec-WebSocket-Protocol",
+                "headers": {
+                    "Host": "vanzp---rjr1iekz0jix8d1pnu6sch4d.amircjh2.workers.dev"
+                }
+            },
+            "domain_resolver": "dns-direct"
+        },
+        {
+            "tag": "💦 1. Trojan F - Domain : 443",
+            "type": "trojan",
+            "server": "vanzp---rjr1iekz0jix8d1pnu6sch4d.amircjh2.workers.dev",
+            "server_port": 443,
+            "tcp_fast_open": true,
+            "password": "5OoI0sV2EhG&m55-zPAdvB5",
+            "network": "tcp",
+            "tls": {
+                "enabled": true,
+                "server_name": "VaNZP---rJr1IEkZ0jiX8d1pNu6sCh4d.amiRcjh2.wOrkeRS.deV",
+                "record_fragment": true,
+                "insecure": false,
+                "alpn": [
+                    "http/1.1"
+                ],
+                "utls": {
+                    "enabled": true,
+                    "fingerprint": "chrome"
+                }
+            },
+            "transport": {
+                "type": "ws",
+                "path": "/tr/PpLVSLLf9Pza7pb6N",
+                "max_early_data": 2560,
+                "early_data_header_name": "Sec-WebSocket-Protocol",
+                "headers": {
+                    "Host": "vanzp---rjr1iekz0jix8d1pnu6sch4d.amircjh2.workers.dev"
+                }
+            },
+            "domain_resolver": "dns-direct"
+        },
+        {
+            "tag": "💦 2. Trojan F - IPv4 : 443",
+            "type": "trojan",
+            "server": "104.21.88.143",
+            "server_port": 443,
+            "tcp_fast_open": true,
+            "password": "5OoI0sV2EhG&m55-zPAdvB5",
+            "network": "tcp",
+            "tls": {
+                "enabled": true,
+                "server_name": "vaNZp---Rjr1IekZ0Jix8d1pnu6SCH4D.aMiRcJh2.worKErS.DEV",
+                "record_fragment": true,
+                "insecure": false,
+                "alpn": [
+                    "http/1.1"
+                ],
+                "utls": {
+                    "enabled": true,
+                    "fingerprint": "chrome"
+                }
+            },
+            "transport": {
+                "type": "ws",
+                "path": "/tr/MDNQDuVtbm5QObogDe9rjvzWjT",
+                "max_early_data": 2560,
+                "early_data_header_name": "Sec-WebSocket-Protocol",
+                "headers": {
+                    "Host": "vanzp---rjr1iekz0jix8d1pnu6sch4d.amircjh2.workers.dev"
+                }
+            }
+        },
+        {
+            "tag": "💦 3. Trojan F - IPv4 : 443",
+            "type": "trojan",
+            "server": "172.67.182.96",
+            "server_port": 443,
+            "tcp_fast_open": true,
+            "password": "5OoI0sV2EhG&m55-zPAdvB5",
+            "network": "tcp",
+            "tls": {
+                "enabled": true,
+                "server_name": "vANZp---RJR1IeKz0jIX8D1pnu6SCH4d.aMIRcjh2.WorkErs.dEV",
+                "record_fragment": true,
+                "insecure": false,
+                "alpn": [
+                    "http/1.1"
+                ],
+                "utls": {
+                    "enabled": true,
+                    "fingerprint": "chrome"
+                }
+            },
+            "transport": {
+                "type": "ws",
+                "path": "/tr/3fHfKo5bnlt99D7k",
+                "max_early_data": 2560,
+                "early_data_header_name": "Sec-WebSocket-Protocol",
+                "headers": {
+                    "Host": "vanzp---rjr1iekz0jix8d1pnu6sch4d.amircjh2.workers.dev"
+                }
+            }
+        },
+        {
+            "tag": "💦 4. Trojan F - Clean IP : 443",
+            "type": "trojan",
+            "server": "www.speedtest.net",
+            "server_port": 443,
+            "tcp_fast_open": true,
+            "password": "5OoI0sV2EhG&m55-zPAdvB5",
+            "network": "tcp",
+            "tls": {
+                "enabled": true,
+                "server_name": "VaNZp---rJR1ieKZ0jIx8D1Pnu6Sch4d.amIRCjH2.worKErS.DeV",
+                "record_fragment": true,
+                "insecure": false,
+                "alpn": [
+                    "http/1.1"
+                ],
+                "utls": {
+                    "enabled": true,
+                    "fingerprint": "chrome"
+                }
+            },
+            "transport": {
+                "type": "ws",
+                "path": "/tr/tbQmtbVW8CjHRq26xkwJT6N",
+                "max_early_data": 2560,
+                "early_data_header_name": "Sec-WebSocket-Protocol",
+                "headers": {
+                    "Host": "vanzp---rjr1iekz0jix8d1pnu6sch4d.amircjh2.workers.dev"
+                }
+            },
+            "domain_resolver": "dns-direct"
+        },
+        {
+            "type": "selector",
+            "tag": "✅ Selector",
+            "outbounds": [
+                "💦 Best Ping 🚀",
+                "💦 1. VLESS F - Domain : 443",
+                "💦 2. VLESS F - IPv4 : 443",
+                "💦 3. VLESS F - IPv4 : 443",
+                "💦 4. VLESS F - Clean IP : 443",
+                "💦 1. Trojan F - Domain : 443",
+                "💦 2. Trojan F - IPv4 : 443",
+                "💦 3. Trojan F - IPv4 : 443",
+                "💦 4. Trojan F - Clean IP : 443"
+            ],
+            "interrupt_exist_connections": false
+        },
+        {
+            "type": "direct",
+            "tag": "direct",
+            "domain_resolver": "dns-direct"
+        },
+        {
+            "type": "urltest",
+            "tag": "💦 Best Ping 🚀",
+            "outbounds": [
+                "💦 1. VLESS F - Domain : 443",
+                "💦 2. VLESS F - IPv4 : 443",
+                "💦 3. VLESS F - IPv4 : 443",
+                "💦 4. VLESS F - Clean IP : 443",
+                "💦 1. Trojan F - Domain : 443",
+                "💦 2. Trojan F - IPv4 : 443",
+                "💦 3. Trojan F - IPv4 : 443",
+                "💦 4. Trojan F - Clean IP : 443"
+            ],
+            "url": "https://www.gstatic.com/generate_204",
+            "interrupt_exist_connections": false,
+            "interval": "30s"
+        }
+    ],
+    "route": {
+        "rules": [
+            {
+                "ip_cidr": "172.19.0.2",
+                "action": "hijack-dns"
+            },
+            {
+                "clash_mode": "Direct",
+                "outbound": "direct"
+            },
+            {
+                "clash_mode": "Global",
+                "outbound": "✅ Selector"
+            },
+            {
+                "action": "sniff"
+            },
+            {
+                "protocol": "dns",
+                "action": "hijack-dns"
+            },
+            {
+                "ip_is_private": true,
+                "outbound": "direct"
+            },
+            {
+                "network": "udp",
+                "action": "reject"
+            }
+        ],
+        "auto_detect_interface": true,
+        "final": "✅ Selector"
+    },
+    "ntp": {
+        "enabled": true,
+        "server": "time.cloudflare.com",
+        "server_port": 123,
+        "domain_resolver": "dns-direct",
+        "interval": "30m",
+        "write_to_system": false
+    },
+    "experimental": {
+        "cache_file": {
+            "enabled": true,
+            "store_fakeip": true
+        },
+        "clash_api": {
+            "external_controller": "127.0.0.1:9090",
+            "external_ui": "ui",
+            "default_mode": "Rule",
+            "external_ui_download_url": "https://github.com/MetaCubeX/metacubexd/archive/refs/heads/gh-pages.zip",
+            "external_ui_download_detour": "direct"
+        }
+    }
+}
