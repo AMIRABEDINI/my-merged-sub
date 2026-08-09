@@ -29,9 +29,9 @@ jobs:
 
           # ۳ لینک سابسکریپشن خود را دقیقاً در خطوط زیر جای‌گذاری کنید:
           sub_links = [
-              "https://worker1.subdomain.workers.dev/sub/...",
-              "https://worker2.subdomain.workers.dev/sub/...",
-              "https://worker3.subdomain.workers.dev/sub/..."
+              "https://92n2buo1akjuf9gucj2zfet5dix.abedinics.workers.dev/Pli0foy5NEnmiaSm0wOOU/sub/fragment?app=sing-box",
+              "https://nxww4mpfhgmq-d5wxfyb8pwfnqq8.abedini8710.workers.dev/rGRqpz7wMQPPkeZqEVD25H3/sub/fragment?app=sing-box",
+              "https://vanzp---rjr1iekz0jix8d1pnu6sch4d.amircjh2.workers.dev/8K6JvQyFFnnmdxN2kpUlt/sub/fragment?app=sing-box"
           ]
 
           merged_configs = []
